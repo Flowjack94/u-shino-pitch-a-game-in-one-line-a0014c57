@@ -15,6 +15,8 @@ PITCH = (
 
 
 def main() -> None:
+    # Entry gate: one line, 1-140 chars, no leading/trailing whitespace.
+    assert PITCH == PITCH.strip() and 1 <= len(PITCH) <= 140 and "\n" not in PITCH
     output_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="") as f:
